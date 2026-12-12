@@ -1,10 +1,170 @@
 {
-  "title": "Tina test",
-  "intro": "This text comes from content/homepage.json. Edit it in /admin and save: Tina commits the change to GitHub and the site rebuilds.",
-  "image": "",
-  "imageAlt": "",
-  "items": [
-    { "heading": "First item", "text": "Items are a list: add, remove and reorder them in the CMS." },
-    { "heading": "Second item", "text": "Each save is one commit and one deploy." }
+  "seo": {
+    "title": "AWA | Prostor v nás a kolem nás",
+    "description": "AWA je architektonické a konzultační studio pro vědomé bydlení, postavené na vědě a biofilním designu."
+  },
+  "hero": {
+    "eyebrow": "Architektonický návrh, s holistickou strategií",
+    "titleLines": [
+      "Domov, který vám",
+      "energii dodává,",
+      "ne bere"
+    ],
+    "sub": "Návrh podle toho, jak funguje vaše tělo a mozek – ne podle posledních trendů.",
+    "image": "/img/hero_img.jpg",
+    "imageAlt": "Obývací pokoj s kuchyní ze světlého dřeva",
+    "sideText": "20 min konzultace zdarma.",
+    "button": "Vybrat termín"
+  },
+  "problems": {
+    "label": "Když vám prostor přestane sloužit",
+    "title": "Poznávate se?",
+    "items": [
+      {
+        "title": "Hezké, ale nefunguje to!",
+        "quote": "Nechci jen efekt pro oko. Chci řešení podložené tím, jak funguje tělo a mozek."
+      },
+      {
+        "title": "Ani prázdno, ani chaos!",
+        "quote": "Nechci sterilní ani přehlcený prostor. Hledám útulnost a vizuální klid."
+      },
+      {
+        "title": "Ten hluk mě vyčerpává!",
+        "quote": "Prostředí kolem mě je hlučné a roztříštěné. Chci, aby mě nevyčerpávalo, ale podporovalo."
+      },
+      {
+        "title": "Doma nedokážu vypnout!",
+        "quote": "Po celém dni je těžké zpomalit. Jak nastavit prostor, abych mohl vydechnout?"
+      },
+      {
+        "title": "Chci domov pro nové já!",
+        "quote": "Změnil se mi život a domov už neodpovídá tomu, kým se stávám. Chci vlastní oázu."
+      },
+      {
+        "title": "Výkon bez vyčerpání!",
+        "quote": "Mám plný kalendář a vysoké nasazení. Chci, aby mi prostor dodával energii – ne brzdil."
+      }
+    ]
+  },
+  "approach": {
+    "label": "Moje řešení",
+    "title": "Cesta k prostoru, který vám dobíjí energii",
+    "intro": "Můj přístup k návrhu stojí na čtyřech krocích.",
+    "steps": [
+      {
+        "title": "Smysly",
+        "text": "Prostor nevnímáme jen očima – zažíváme ho celým tělem. Smysly jsou mostem mezi mozkem, nervovou soustavou a prostředím."
+      },
+      {
+        "title": "Vnitřní krajina",
+        "text": "Náš nervový systém se řídí vlastními zákonitostmi. Navrhuji tak, aby prostor tělo zbytečně nepřetěžoval."
+      },
+      {
+        "title": "Cyklus",
+        "text": "Světlo a prostor propojené s přirozenými cykly dne i roku – pro denní energii i noční regeneraci."
+      },
+      {
+        "title": "Biofilní design",
+        "text": "Přírodní principy převedené do prostoru: tvar, proměnlivost a lidské měřítko, které souzní s tělem."
+      }
+    ],
+    "note": "Jednotlivé kroky na sebe navazují a krok za krokem prohlubují to, jak prostor vnímáte a prožíváte celým svým tělem."
+  },
+  "claim": "Společně vytváříme prostor, který nejen dobře vypadá, ale má i pozitivní dopad na zdraví, mysl a tělo člověka.",
+  "offer": {
+    "label": "Nabídka spolupráce",
+    "title": "Jak můžeme spolupracovat",
+    "note": "Ceny v Kč",
+    "cards": [
+      {
+        "icon": "chat",
+        "time": "20 min",
+        "title": "Strategický hovor",
+        "price": "Zdarma",
+        "text": "Krátký úvodní rozstřel: kde jste a co potřebujete.",
+        "link": "Rezervovat",
+        "booking": "Strategický hovor",
+        "featured": false
+      },
+      {
+        "icon": "coffee",
+        "time": "90 min",
+        "title": "První setkání",
+        "price": "1 200 Kč",
+        "text": "Hloubkové setkání nad vaším prostorem a záměrem.",
+        "link": "Rezervovat",
+        "booking": "První setkání",
+        "featured": false
+      },
+      {
+        "icon": "program",
+        "time": "4 × 90 min online",
+        "title": "Program 4K",
+        "price": "10 000 Kč",
+        "text": "Čtyři online setkání v průběhu 4–5 týdnů.",
+        "link": "Rezervovat",
+        "booking": "none",
+        "featured": true
+      },
+      {
+        "icon": "house",
+        "time": "Celý proces",
+        "title": "Návrh",
+        "price": "od 25 000 Kč",
+        "text": "Architektonický návrh, konzultace a biofilní analýza vašeho prostoru.",
+        "link": "Poptat",
+        "booking": "none",
+        "featured": false
+      }
+    ]
+  },
+  "about": {
+    "label": "Ahoj!",
+    "title": "Jsem Julie Anna Salavová, architektka.",
+    "intro": "Navrhuji domovy, ve kterých si lidé opravdu odpočinou.",
+    "image": "/img/profile.jpeg",
+    "imageAlt": "Ing. arch. Julie Anna Salavová, architektka studia AWA",
+    "paragraphs": [
+      "Za [X let] praxe jsem navrhovala [typ projektů, např. byty, rodinné domy, chaty]. Při rozhovorech s klienty jsem si všimla, že spousta interiérů vypadá krásně, a přesto v nich lidé nedokážou vypnout. Při navrhování se totiž často zapomíná na to, jak funguje lidské tělo a mozek.",
+      "Proto jsem se vrátila ke studiu [obor / kurz / instituce] a sestavila vlastní metodu. Spojuje architekturu s poznatky z [neurověd / environmentální psychologie / biofilního designu]."
+    ],
+    "credentials": [
+      "Ing. arch., [škola]",
+      "[certifikace / studium, např. biofilní design]",
+      "[počet] realizovaných projektů / konzultací"
+    ]
+  },
+  "contact": {
+    "label": "Kontakt",
+    "title": "Domluvte si setkání",
+    "ways": [
+      {
+        "lead": "Jen mi napište.",
+        "text": "Popište svůj prostor a ozvu se vám e-mailem."
+      },
+      {
+        "lead": "Nebo si vyberte termín v kalendáři",
+        "text": "a rezervujte online schůzku přes Google Meet: Strategický hovor (20 min, zdarma) nebo První setkání (90 min)."
+      }
+    ],
+    "emailIntro": "Psát můžete i přímo na"
+  },
+  "gallery": [
+    {
+      "image": "/img/hero-interior.jpg",
+      "alt": "Chata u jezera"
+    },
+    {
+      "image": "/img/forest-cabin.jpg",
+      "alt": "Chata v lese"
+    },
+    {
+      "image": "/img/lake-cabin.jpg",
+      "alt": "Chata u jezera"
+    },
+    {
+      "image": "/img/hero_img.jpg",
+      "alt": "Obývací pokoj s kuchyní ze světlého dřeva"
+    }
   ]
 }

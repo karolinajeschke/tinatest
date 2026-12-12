@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import Footer from "@/components/Footer";
+import OfferIcon from "@/components/OfferIcon";
 import SiteScript from "@/components/SiteScript";
+import { homepage as c, settings, src, t } from "@/lib/content";
 import "./home.css";
 
-// Converted 1:1 from the static index.html (awa-marketing-sense). Interactivity (menu, scroll
-// reveal, booking calendar, form) is the original script in public/js/awa.js.
+// Homepage of the AWA site. Texts and photos come from content/homepage.json (edited in TinaCMS),
+// layout and markup stay here. Interactivity (menu, scroll reveal, booking calendar, form) is the
+// original script in public/js/awa.js; it relies on the ids and classes below.
 
 export const metadata: Metadata = {
-  title: "AWA | Prostor v nás a kolem nás",
-  description: "AWA je architektonické a konzultační studio pro vědomé bydlení, postavené na vědě a biofilním designu.",
+  title: c.seo.title,
+  description: c.seo.description,
 };
 
-// GitHub Pages serves the site under /tinatest, so local files need that prefix.
-const B = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const roman = ["I", "II", "III", "IV"];
 
 export default function Home() {
+  const { hero, problems, approach, offer, about, contact } = c;
   return (
     <>
       {/* Logo as reusable SVG symbol (recreated from the AwA mark) */}
@@ -24,7 +28,7 @@ export default function Home() {
         </symbol>
         <symbol id="awa-m" viewBox="172 112 254 136"><path d="M179 202H248M222 120 260 240 300 120 338 240 378 120 418 240M351 202H405" fill="none" stroke="currentColor" strokeWidth="7" strokeMiterlimit="12" /></symbol>
       </svg>
-    
+
       {/* ================= HERO ================= */}
       <header className="hero" id="home">
         <nav className="nav" id="nav">
@@ -34,64 +38,49 @@ export default function Home() {
           <ul>
             <li><a href="#pristup">Přístup</a></li>
             <li><a href="#offer">Služby</a></li>
-            {/*li><a href="#work">Reference</a></li*/}
             <li><a href="#o-mne">AWA</a></li>
             <li><a href="#contact">Kontakt</a></li>
           </ul>
-          {/* a href="#contact" class="cta-link">Domluvit hovor &rsaquo;</a>*/}
           <button className="burger" id="burger" aria-label="Menu">Menu</button>
         </nav>
-    
-        <img className="scene" src={`${B}/img/hero_img.jpg`} alt="Obývací pokoj s kuchyní ze světlého dřeva" />
-    
+
+        <img className="scene" src={src(hero.image)} alt={hero.imageAlt ?? ""} />
+
         <div className="hero-copy">
-          <p className="eyebrow reveal">Architektonický návrh, s holistickou strategií</p>
-          <h1 className="reveal"><span>Domov, který vám</span><span>energii dodává,</span><span>ne&nbsp;bere</span></h1>
-          <p className="sub reveal">Návrh podle toho, jak funguje vaše tělo a&nbsp;mozek –&nbsp;ne podle posledních trendů.</p>
+          {hero.eyebrow && <p className="eyebrow reveal">{t(hero.eyebrow)}</p>}
+          <h1 className="reveal">{(hero.titleLines ?? []).map((line, i) => <span key={i}>{t(line)}</span>)}</h1>
+          {hero.sub && <p className="sub reveal">{t(hero.sub)}</p>}
         </div>
         <div className="hero-side reveal">
-          <p>20 min konzultace zdarma.</p>
-          <a href="#offer" className="pill">Vybrat termín</a>
+          {hero.sideText && <p>{t(hero.sideText)}</p>}
+          <a href="#offer" className="pill">{hero.button}</a>
         </div>
       </header>
-    
+
       {/* ================= PROBLEM ================= */}
-      <section className="outcomes"><div className="khead">
-        <span className="label reveal">Když vám prostor přestane sloužit</span>
-        <h2 className="reveal">Poznávate se?</h2></div>
+      <section className="outcomes">
+        <div className="khead">
+          {problems.label && <span className="label reveal">{t(problems.label)}</span>}
+          <h2 className="reveal">{t(problems.title)}</h2>
+        </div>
         <div className="grid4 grid3">
-          <div className="svc reveal">
-            <h3>Hezké, ale nefunguje to!</h3>
-            <p>„Nechci jen efekt pro oko. Chci řešení podložené tím, jak funguje tělo a&nbsp;mozek.“</p>
-          </div>
-          <div className="svc reveal">
-            <h3>Ani prázdno, ani chaos!</h3>
-            <p>„Nechci sterilní ani přehlcený prostor. Hledám útulnost a&nbsp;vizuální klid.“</p>
-          </div>
-          <div className="svc reveal">
-            <h3>Ten hluk mě vyčerpává!</h3>
-            <p>„Prostředí kolem mě je hlučné a&nbsp;roztříštěné. Chci, aby mě nevyčerpávalo, ale podporovalo.“</p>
-          </div>
-          <div className="svc reveal">
-            <h3>Doma nedokážu vypnout!</h3>
-            <p>„Po celém dni je těžké zpomalit. Jak nastavit prostor, abych mohl vydechnout?“</p>
-          </div>
-          <div className="svc reveal">
-            <h3>Chci domov pro nové já!</h3>
-            <p>„Změnil se mi život a&nbsp;domov už neodpovídá tomu, kým se stávám. Chci vlastní oázu.“</p>
-          </div>
-          <div className="svc reveal">
-            <h3>Výkon bez vyčerpání!</h3>
-            <p>„Mám plný kalendář a&nbsp;vysoké nasazení. Chci, aby mi prostor dodával energii&nbsp;– ne brzdil.“</p>
-          </div>
+          {(problems.items ?? []).map((item, i) => (
+            <div className="svc reveal" key={i}>
+              <h3>{t(item.title)}</h3>
+              {item.quote && <p>„{t(item.quote)}“</p>}
+            </div>
+          ))}
         </div>
       </section>
-    {/* ================= SOLUTION ================= */}
-    
+
       {/* ================= 4K APPROACH ================= */}
       <section className="k4" id="pristup">
         <div className="wrap">
-          <div className="khead"><span className="label reveal">Moje řešení</span><h2 className="reveal">Cesta k&nbsp;prostoru, který vám dobíjí energii</h2><p className="reveal">Můj přístup k&nbsp;návrhu stojí na čtyřech krocích.</p></div>
+          <div className="khead">
+            {approach.label && <span className="label reveal">{t(approach.label)}</span>}
+            <h2 className="reveal">{t(approach.title)}</h2>
+            {approach.intro && <p className="reveal">{t(approach.intro)}</p>}
+          </div>
           <div className="kwheel">
             <svg className="klines" viewBox="0 0 400 400" aria-hidden="true">
               <circle cx="200" cy="200" r="188" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth=".6" />
@@ -100,95 +89,90 @@ export default function Home() {
               <g fill="currentColor"><path d="M197 7l7 5-7 5z" /><path d="M383 197l5 7 5-7z" /><path d="M203 383l-7 5 7 5z" /><path d="M7 203l5-7 5 7z" /></g>
             </svg>
             <svg className="kmark" viewBox="0 0 254 136" aria-hidden="true"><use href="#awa-m" /></svg>
-            <div className="kq kq1"><span className="kn">Krok I</span><h3>Smysly</h3><p>Prostor nevnímáme jen očima – zažíváme ho celým tělem. Smysly jsou mostem mezi mozkem, nervovou soustavou a&nbsp;prostředím.</p></div>
-            <div className="kq kq2"><span className="kn">Krok II</span><h3>Vnitřní krajina</h3><p>Náš nervový systém se řídí vlastními zákonitostmi. Navrhuji tak, aby prostor tělo zbytečně nepřetěžoval.</p></div>
-            <div className="kq kq3"><span className="kn">Krok III</span><h3>Cyklus</h3><p>Světlo a&nbsp;prostor propojené s&nbsp;přirozenými cykly dne i&nbsp;roku – pro denní energii i&nbsp;noční regeneraci.</p></div>
-            <div className="kq kq4"><span className="kn">Krok IV</span><h3>Biofilní design</h3><p>Přírodní principy převedené do prostoru: tvar, proměnlivost a&nbsp;lidské měřítko, které souzní s&nbsp;tělem.</p></div>
+            {/* The wheel has four quadrants: only the first 4 steps are shown. */}
+            {(approach.steps ?? []).slice(0, 4).map((step, i) => (
+              <div className={`kq kq${i + 1}`} key={i}>
+                <span className="kn">Krok {roman[i]}</span>
+                <h3>{t(step.title)}</h3>
+                {step.text && <p>{t(step.text)}</p>}
+              </div>
+            ))}
           </div>
-          <p className="knote">Jednotlivé kroky na sebe navazují a&nbsp;krok za krokem prohlubují to, jak prostor vnímáte a&nbsp;prožíváte celým svým tělem.</p>
+          {approach.note && <p className="knote">{t(approach.note)}</p>}
         </div>
       </section>
-    
+
       {/* ================= CLAIM ================= */}
       <section className="claim">
-        <p className="reveal">Společně vytváříme prostor, který nejen dobře vypadá, ale má i&nbsp;pozitivní dopad na zdraví, mysl a&nbsp;tělo člověka.</p>
+        <p className="reveal">{t(c.claim)}</p>
       </section>
-    
+
       {/* ================= OFFER ================= */}
       <section className="offer" id="offer">
-        <div className="khead offer-head"><span className="label reveal">Nabídka spolupráce</span><h2 className="reveal">Jak můžeme spolupracovat</h2><p className="reveal">Ceny v&nbsp;Kč</p></div>
+        <div className="khead offer-head">
+          {offer.label && <span className="label reveal">{t(offer.label)}</span>}
+          <h2 className="reveal">{t(offer.title)}</h2>
+          {offer.note && <p className="reveal">{t(offer.note)}</p>}
+        </div>
         <div className="cards">
-          <div className="card reveal">
-            <svg className="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H22l-8 7v-7H8z" /><path d="M15 19h18M15 25h11" /></svg>
-            <span className="time">20 min</span>
-            <h3>Strategický hovor</h3>
-            <div className="price">Zdarma</div>
-            <p>Krátký úvodní rozstřel: kde jste a&nbsp;co potřebujete.</p>
-            <a href="#contact" className="label">Rezervovat &rsaquo;</a>
-          </div>
-          <div className="card reveal">
-            <svg className="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h24v8a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z" /><path d="M34 22h3a4 4 0 0 1 0 8h-4M8 42h30M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8" /></svg>
-            <span className="time">90 min</span>
-            <h3>První setkání</h3>
-            <div className="price">1 200 Kč</div>
-            <p>Hloubkové setkání nad vaším prostorem a&nbsp;záměrem.</p>
-            <a href="#contact" className="label">Rezervovat &rsaquo;</a>
-          </div>
-          <div className="card reveal featured">
-            <svg className="card-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" /><path d="M24 7v34M7 24h34" /><circle cx="24" cy="24" r="4" /></svg>
-            <span className="time">4 × 90 min online</span>
-            <h3>Program 4K</h3>
-            <div className="price">10 000 Kč</div>
-            <p>Čtyři online setkání v&nbsp;průběhu 4–5 týdnů.</p>
-            <a href="#contact" className="label">Rezervovat &rsaquo;</a>
-          </div>
-          <div className="card reveal">
-            <svg className="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 24 10l18 30z" /><path d="M15 40V28h18v12M24 28v12" /></svg>
-            <span className="time">Celý proces</span>
-            <h3>Návrh</h3>
-            <div className="price">od 25 000 Kč</div>
-            <p>Architektonický návrh, konzultace a&nbsp;biofilní analýza vašeho prostoru.</p>
-            <a href="#contact" className="label">Poptat &rsaquo;</a>
-          </div>
+          {(offer.cards ?? []).map((card, i) => (
+            <div className={`card reveal${card.featured ? " featured" : ""}`} key={i}>
+              <OfferIcon name={card.icon} />
+              {card.time && <span className="time">{t(card.time)}</span>}
+              <h3>{t(card.title)}</h3>
+              {card.price && <div className="price">{t(card.price)}</div>}
+              {card.text && <p>{t(card.text)}</p>}
+              {/* data-service: which online meeting the booking form preselects (see awa.js). */}
+              <a
+                href="#contact"
+                className="label"
+                data-service={card.booking && card.booking !== "none" ? card.booking : undefined}
+              >
+                {card.link} &rsaquo;
+              </a>
+            </div>
+          ))}
         </div>
       </section>
-    
-    
-      
-    
-      
+
       {/* ================= ABOUT ME ================= */}
       <section className="me" id="o-mne">
-        <div className="khead"><span className="label reveal">Ahoj!</span><h2 className="reveal">Jsem Julie Anna Salavová, architektka.</h2><p className="reveal">Navrhuji domovy, ve&nbsp;kterých si lidé opravdu odpočinou.</p></div>
+        <div className="khead">
+          {about.label && <span className="label reveal">{t(about.label)}</span>}
+          <h2 className="reveal">{t(about.title)}</h2>
+          {about.intro && <p className="reveal">{t(about.intro)}</p>}
+        </div>
         <div className="me-split">
-          <div className="portrait reveal"><img src={`${B}/img/profile.jpeg`} alt="Ing. arch. Julie Anna Salavová, architektka studia AWA" loading="lazy" /></div>
+          <div className="portrait reveal"><img src={src(about.image)} alt={about.imageAlt ?? ""} loading="lazy" /></div>
           <div className="me-text reveal">
-            {/* TODO: doplnit údaje v [hranatých závorkách] */}
-            <p>Za [X let] praxe jsem navrhovala [typ projektů, např. byty, rodinné domy, chaty]. Při rozhovorech s&nbsp;klienty jsem si všimla, že spousta interiérů vypadá krásně, a&nbsp;přesto v&nbsp;nich lidé nedokážou vypnout. Při navrhování se totiž často zapomíná na to, jak funguje lidské tělo a&nbsp;mozek.</p>
-            <p>Proto jsem se vrátila ke studiu [obor / kurz / instituce] a&nbsp;sestavila vlastní metodu. Spojuje architekturu s&nbsp;poznatky z&nbsp;[neurověd / environmentální psychologie / biofilního designu].</p>
-            <ul className="creds">
-              <li>Ing. arch., [škola]</li>
-              <li>[certifikace / studium, např. biofilní design]</li>
-              <li>[počet] realizovaných projektů / konzultací</li>
-            </ul>
+            {(about.paragraphs ?? []).map((p, i) => <p key={i}>{t(p)}</p>)}
+            {(about.credentials ?? []).length > 0 && (
+              <ul className="creds">
+                {about.credentials!.map((item, i) => <li key={i}>{t(item)}</li>)}
+              </ul>
+            )}
           </div>
         </div>
       </section>
-    
+
       {/* ================= CONTACT ================= */}
       <section className="contact" id="contact">
         <div className="contact-grid">
           <div className="contact-intro">
-            <span className="label reveal">Kontakt</span>
-            <h2 className="reveal">Domluvte si setkání</h2>
-            {/* TODO: doplnit skutečný e-mail (2×: href i text, také v patičce) */}
+            {contact.label && <span className="label reveal">{t(contact.label)}</span>}
+            <h2 className="reveal">{t(contact.title)}</h2>
+            {/* awa.js lines the calendar up with the 2nd item of this list (when there is one). */}
             <ol className="ways reveal">
-              <li><strong>Jen mi napište.</strong> Popište svůj prostor a&nbsp;ozvu se vám e-mailem.</li>
-              <li><strong>Nebo si vyberte termín v&nbsp;kalendáři</strong> a&nbsp;rezervujte online schůzku přes Google Meet: Strategický hovor (20&nbsp;min, zdarma) nebo První setkání (90&nbsp;min).</li>
+              {(contact.ways ?? []).map((way, i) => (
+                <li key={i}><strong>{t(way.lead)}</strong> {t(way.text)}</li>
+              ))}
             </ol>
-            <p className="intro reveal">Psát můžete i&nbsp;přímo na <a href="mailto:EMAIL@DOPLNIT.cz">EMAIL@DOPLNIT.cz</a>.</p>
+            <p className="intro reveal">
+              {t(contact.emailIntro)} <a href={`mailto:${settings.email}`}>{settings.email}</a>.
+            </p>
           </div>
-    
+
+          {/* Booking calendar and form: texts stay in code, awa.js changes them as you pick a slot. */}
           <div className="booking-col">
             <div className="booking reveal">
               <h4>Online schůzka: vyberte datum a&nbsp;čas</h4>
@@ -208,11 +192,12 @@ export default function Home() {
             </div>
             <div className="picked" id="picked">Bez termínu: odešlete jen zprávu. Pro online schůzku si vyberte termín v&nbsp;kalendáři.</div>
           </div>
-    
+
           <form id="form" noValidate>
             <input type="hidden" name="date" id="fDate" />
             <input type="hidden" name="time" id="fTime" />
             <input type="text" name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            {/* Option texts must start with the meeting names in apps-script/Code.gs (DURATIONS). */}
             <select name="service" id="fService" aria-label="Typ online schůzky" hidden>
               <option>Strategický hovor (20 min, zdarma)</option>
               <option>První setkání (90 min)</option>
@@ -221,34 +206,26 @@ export default function Home() {
             <input type="email" name="email" autoComplete="email" placeholder="E-mail" required />
             <input type="tel" name="phone" autoComplete="tel" placeholder="Telefon (nepovinné)" />
             <textarea name="message" placeholder="Popište svůj prostor a jak se v něm chcete cítit"></textarea>
-            <label className="consent"><input type="checkbox" name="consent" required /> Souhlasím se zpracováním osobních údajů za účelem odpovědi na mou poptávku. <a href={`${B}/subpages/gdpr`} target="_blank">Zásady ochrany osobních údajů</a></label>
+            <label className="consent"><input type="checkbox" name="consent" required /> Souhlasím se zpracováním osobních údajů za účelem odpovědi na mou poptávku. <a href={src("/subpages/gdpr")} target="_blank">Zásady ochrany osobních údajů</a></label>
             <button className="pill send" id="send" type="submit">Odeslat zprávu &rarr;</button>
             <p className="thanks" id="thanks"></p>
           </form>
         </div>
       </section>
-    
+
       {/* ================= WORK ================= */}
-      <section className="work" id="work">
-    
-        <ul className="strip">
-          <li><img src={`${B}/img/hero-interior.jpg`} alt="Chata u jezera" loading="lazy" /></li>
-          <li><img src={`${B}/img/forest-cabin.jpg`} alt="Chata v lese" loading="lazy" /></li>
-          <li><img src={`${B}/img/lake-cabin.jpg`} alt="Chata u jezera" loading="lazy" /></li>
-          <li><img src={`${B}/img/hero_img.jpg`} alt="Obývací pokoj s kuchyní ze světlého dřeva" loading="lazy" /></li>
-        </ul>
-      </section>
-    
-      <footer>
-        <a href="#home" className="logo" style={{ color: "var(--paper)" }}><svg viewBox="0 0 245 121">
-            <use href="#awa" />
-          </svg></a>
-        <p className="company">Ing. arch. Julie Anna Salavová · IČO 09317678 · Kaprova 42/14, 110&nbsp;00 Praha&nbsp;1 · <a href="mailto:EMAIL@DOPLNIT.cz">EMAIL@DOPLNIT.cz</a></p>
-        <nav className="legal" aria-label="Právní informace">
-          <a href={`${B}/subpages/cookies`}>Cookies</a>
-          <a href={`${B}/subpages/gdpr`}>GDPR</a>
-        </nav>
-      </footer>      <SiteScript />
+      {(c.gallery ?? []).length > 0 && (
+        <section className="work" id="work">
+          <ul className="strip">
+            {c.gallery!.map((photo, i) => (
+              <li key={i}><img src={src(photo.image)} alt={photo.alt ?? ""} loading="lazy" /></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Footer home />
+      <SiteScript />
     </>
   );
 }

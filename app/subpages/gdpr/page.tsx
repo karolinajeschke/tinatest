@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Footer from "@/components/Footer";
+import { settings, t } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Ochrana osobních údajů | AWA",
@@ -36,11 +38,11 @@ export default function Page() {
     
           <h2>Správce osobních údajů</h2>
           <p>
-            Ing. arch. Julie Anna Salavová<br />
-            IČO: 09317678<br />
-            Sídlo: Kaprova 42/14, 110&nbsp;00 Praha&nbsp;1<br />
+            {settings.name}<br />
+            IČO: {settings.ico}<br />
+            Sídlo: {t(settings.address)}<br />
             Fyzická osoba zapsaná v&nbsp;živnostenském rejstříku<br />
-            E-mail: <a href="mailto:[e-mail]" className="todo">[e-mail]</a>
+            E-mail: <a href={`mailto:${settings.email}`}>{settings.email}</a>
           </p>
     
           <h2>Jaké údaje zpracovávám</h2>
@@ -76,23 +78,14 @@ export default function Page() {
             <li>získat své údaje ve strojově čitelné podobě (přenositelnost),</li>
             <li>podat stížnost u&nbsp;Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170&nbsp;00 Praha&nbsp;7, <a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>.</li>
           </ul>
-          <p>Pro uplatnění práv mi stačí napsat na <a href="mailto:[e-mail]" className="todo">[e-mail]</a>. Odpovím nejpozději do 30 dnů.</p>
+          <p>Pro uplatnění práv mi stačí napsat na <a href={`mailto:${settings.email}`}>{settings.email}</a>. Odpovím nejpozději do 30 dnů.</p>
     
           <h2>Cookies</h2>
           <p>Jak web pracuje s&nbsp;cookies, popisují <a href={`${B}/subpages/cookies`}>zásady cookies</a>.</p>
         </div>
       </main>
     
-      <footer>
-        <a href={`${B}/`} className="logo" aria-label="AWA – úvodní stránka"><svg viewBox="0 0 245 121">
-            <use href="#awa" />
-          </svg></a>
-        <p className="company">Ing. arch. Julie Anna Salavová · IČO 09317678 · Kaprova 42/14, 110&nbsp;00 Praha&nbsp;1</p>
-        <nav className="legal" aria-label="Právní informace">
-          <a href={`${B}/subpages/cookies`}>Zásady cookies</a>
-          <a href={`${B}/subpages/gdpr`} aria-current="page">Ochrana osobních údajů (GDPR)</a>
-        </nav>
-      </footer>
+      <Footer current="gdpr" />
     </>
   );
 }

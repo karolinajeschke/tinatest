@@ -28,8 +28,8 @@ jobs:
         env:
           NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-          # Site is served at karolinajeschke.github.io/tinatest/ (no custom domain).
-          BASE_PATH: /tinatest
+          # Custom domain awa.kayaflows.com serves the site at the root, so no BASE_PATH.
+          # Without a custom domain (karolinajeschke.github.io/tinatest/) set BASE_PATH: /tinatest.
         run: |
           if [ -n "$NEXT_PUBLIC_TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then
             npm run build

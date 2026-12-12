@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Zásady cookies | AWA",
@@ -55,16 +56,7 @@ export default function Page() {
         </div>
       </main>
     
-      <footer>
-        <a href={`${B}/`} className="logo" aria-label="AWA – úvodní stránka"><svg viewBox="0 0 245 121">
-            <use href="#awa" />
-          </svg></a>
-        <p className="company">Ing. arch. Julie Anna Salavová · IČO 09317678 · Kaprova 42/14, 110&nbsp;00 Praha&nbsp;1</p>
-        <nav className="legal" aria-label="Právní informace">
-          <a href={`${B}/subpages/cookies`} aria-current="page">Zásady cookies</a>
-          <a href={`${B}/subpages/gdpr`}>Ochrana osobních údajů (GDPR)</a>
-        </nav>
-      </footer>
+      <Footer current="cookies" />
     </>
   );
 }

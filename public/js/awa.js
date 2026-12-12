@@ -108,10 +108,12 @@
       }
       loadBusy();
 
-      // Offer cards: meeting types preselect the service, the rest prefill the message
+      // Offer cards: meeting types preselect the service, the rest prefill the message.
+      // data-service (set in Tina per card) names the meeting, so card titles can change freely.
       document.querySelectorAll('.card a[href="#contact"]').forEach(a => a.addEventListener('click', () => {
         const name = a.closest('.card').querySelector('h3').textContent.trim();
-        const opt = [...$('fService').options].find(o => o.text.startsWith(name));
+        const service = a.dataset.service;
+        const opt = service && [...$('fService').options].find(o => o.text.startsWith(service));
         if (opt) $('fService').value = opt.value;
         else if (!$('form').message.value.trim()) $('form').message.value = `Mám zájem o ${name}. `;
       }));
