@@ -1,0 +1,10 @@
+{
+  "title": "Tina test",
+  "intro": "This text comes from content/homepage.json. Edit it in /admin and save: Tina commits the change to GitHub and the site rebuilds.",
+  "image": "",
+  "imageAlt": "",
+  "items": [
+    { "heading": "First item", "text": "Items are a list: add, remove and reorder them in the CMS." },
+    { "heading": "Second item", "text": "Each save is one commit and one deploy." }
+  ]
+}

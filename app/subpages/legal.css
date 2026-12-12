@@ -1,0 +1,152 @@
+/* Shared styles for the legal subpages (cookies, GDPR). Tokens mirror index.html. */
+:root {
+  --mustard: rgb(206, 162, 73);
+  --sand: #DCC28C;
+  --teal: #006666;
+  --navy: rgb(44, 72, 76);
+  --ink: #0F1B1B;
+  --paper: #F7F3EA;
+  --content: 1360px;
+  --pad-fluid: clamp(20px, 4vw, 56px);
+  --pad: max(var(--pad-fluid), calc((100% - var(--content)) / 2));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--navy);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6
+}
+
+a {
+  color: inherit
+}
+
+svg {
+  display: block
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--pad);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .06em
+}
+
+.nav a {
+  text-decoration: none
+}
+
+.logo svg {
+  width: 58px;
+  height: auto
+}
+
+.legal-page {
+  padding: clamp(56px, 8vw, 112px) var(--pad) clamp(88px, 10vw, 144px)
+}
+
+.legal-page .inner {
+  max-width: 760px
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 18px
+}
+
+h1 {
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -.04em;
+  line-height: .95;
+  text-transform: uppercase;
+  margin-bottom: 20px
+}
+
+.updated {
+  font-size: 14px;
+  color: rgba(15, 27, 27, .6);
+  margin-bottom: 56px
+}
+
+h2 {
+  font-weight: 500;
+  font-size: 20px;
+  margin: 48px 0 14px;
+  color: var(--ink)
+}
+
+p,
+li {
+  font-size: 16px;
+  margin-bottom: 12px
+}
+
+ul {
+  padding-left: 22px;
+  margin-bottom: 12px
+}
+
+.legal-page a {
+  text-underline-offset: 3px
+}
+
+/* Placeholder the client must fill in before launch */
+.todo {
+  background: var(--sand);
+  padding: 0 4px
+}
+
+footer {
+  padding: 40px var(--pad);
+  background: var(--mustard);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(15, 27, 27, .7);
+  gap: 20px;
+  flex-wrap: wrap
+}
+
+footer .logo {
+  color: var(--paper)
+}
+
+footer .logo svg {
+  width: 46px
+}
+
+footer .legal {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap
+}
+
+footer .legal a {
+  text-underline-offset: 3px
+}
+
+footer .legal a:hover,
+footer .legal a[aria-current] {
+  color: var(--ink)
+}
+
+footer .company {
+  line-height: 1.6
+}
